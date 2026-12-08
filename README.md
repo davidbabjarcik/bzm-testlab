@@ -1,0 +1,33 @@
+# BZM TestLab
+
+**BZM TestLab** je jednoduchá webová aplikácia na precvičovanie na zápočet z predmetu **Bezpečnostný manažment (BZM)**.
+
+🌐 **Webová verzia:** https://davidbabjarcik.github.io/bzm-testlab/
+(história testov a zlé otázky sa ukladajú v prehliadači)
+
+Je to sesterská aplikácia ku [Genči OS TestLab](https://github.com/davidbabjarcik/genci-os-testlab) a [DM TestLab](https://github.com/davidbabjarcik/dm-testlab).
+
+## Témy
+
+- 🔐 **BM1** – CIA a DAD triáda, IAAA, autentifikácia, modely kontroly prístupu (DAC, MAC, RBAC, ABAC), riziko a jeho riadenie, SLE/ALE, kategórie kontrol, GDPR a NIS2
+- 💾 **BM2** – zálohovanie: full, incremental, differential, snapshot, stratégia 3-2-1 a 3-2-1-1-0
+- 🧑‍💻 **Bezpečnosť od prvého riadku kódu** – DevSecOps, AppSec, shift-left, CVE/CWE/CVSS/EPSS, OWASP, SAST, SCA, SBOM
+
+## Funkcie
+
+- 🎯 Test s výberom zo štyroch odpovedí (10 / 20 / 30 / všetky otázky), výber témy
+- ✅ Hneď po odpovedi vidíš, či je správna, aj s krátkym vysvetlením
+- ❌ Zlé otázky sa ukladajú – z nich sa dá spustiť samostatný test
+- 🃏 Kartičky s otvorenými otázkami (odkryješ odpoveď a povieš, či si vedel)
+- 📘 Učenie – celý študijný materiál s ťahákom skratiek
+- 📈 História testov, svetlá aj tmavá téma, ovládanie klávesmi 1–4 a Enter
+
+## Spustenie
+
+Stačí otvoriť `public/index.html` v prehliadači, nič netreba inštalovať.
+Pri každom pushi do `main` sa priečinok `public/` nasadí na GitHub Pages (vetva `gh-pages`).
+
+## Zdroj
+
+Otázky a materiál sú zhrnutím prednášok BZM a slúžia výhradne na študijné účely.
+Otázky s výberom odpovede a ťahák boli vytvorené s pomocou AI; obsah slajdov, ktoré boli iba obrázky (OWASP Top 10, DAD triáda), je doplnený a označený.

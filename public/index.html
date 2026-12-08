@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BZM TestLab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark">
+<div class="app">
+  <header>
+    <div>
+      <h1>BZM TestLab</h1>
+      <p class="subtitle">Bezpečnostný manažment · <span id="qCount"></span> · <span id="ver"></span></p>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Svetlá / tmavá téma">◐</button>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home">
+    <div class="card">
+      <div class="row"><span class="lbl">Téma</span><div class="chips" id="topicChips"></div></div>
+      <div class="row"><span class="lbl">Počet</span>
+        <select id="count"><option>10</option><option selected>20</option><option>30</option><option value="999">Všetky</option></select>
+      </div>
+      <p class="muted small" id="selInfo"></p>
+      <a class="btn btn-grad" href="ucenie.html">📘 Učenie – študijný materiál a ťahák</a>
+      <div class="grid3">
+        <button class="btn-primary" id="startBtn">🎯 Spustiť test</button>
+        <button class="btn-secondary" id="wrongTestBtn">❌ Test zo zlých otázok</button>
+        <button class="btn-accent" id="cardsBtn">🃏 Kartičky</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>História testov</h2>
+      <div id="history"></div>
+      <div class="center"><button class="btn-danger" id="clearBtn">Zmazať históriu a zlé otázky</button></div>
+    </div>
+  </section>
+
+  <!-- ===== TEST ===== -->
+  <section id="test" hidden>
+    <div class="card">
+      <div class="tbar"><span id="tPos"></span><span class="tag" id="tTag"></span><span id="tLive"></span></div>
+      <div class="prog"><div id="tProg"></div></div>
+      <h2 class="question" id="tQ"></h2>
+      <div id="tOpts"></div>
+      <div class="feedback" id="tFb"></div>
+      <div class="action-row">
+        <button class="nav-btn" id="tStop">Ukončiť</button>
+        <button class="btn-primary" id="tNext" disabled>Ďalšia →</button>
+      </div>
+      <p class="muted small center">Klávesy: 1–4 výber odpovede · Enter ďalšia otázka</p>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" hidden>
+    <div class="card center">
+      <h2>Výsledok</h2>
+      <div class="score" id="rScore"></div>
+      <p id="rGrade"></p>
+      <p class="muted" id="rSum"></p>
+    </div>
+    <div class="card" id="rWrongCard">
+      <h2>Chyby</h2>
+      <div id="rWrong"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn-secondary" id="rRetry">Zopakovať chybné</button>
+      <button class="btn-primary" id="rHome">Domov</button>
+    </div>
+  </section>
+
+  <!-- ===== CARDS ===== -->
+  <section id="cards" hidden>
+    <div class="card">
+      <div class="tbar"><span id="cPos"></span><span class="tag" id="cTag"></span><span id="cKnow"></span></div>
+      <h2 class="question" id="cQ"></h2>
+      <div class="answer" id="cA" hidden></div>
+      <div class="action-row" id="cShowRow"><button class="btn-primary" id="cShow">Ukázať odpoveď</button></div>
+      <div class="action-row" id="cRateRow" hidden>
+        <button class="btn-danger" id="cNo">Nevedel som</button>
+        <button class="btn-secondary" id="cYes">Vedel som</button>
+      </div>
+      <div class="action-row"><button class="nav-btn" id="cStop">Domov</button></div>
+    </div>
+  </section>
+
+  <footer class="muted small center">Otázky sú zhrnutím prednášok BZM a slúžia na študijné účely. Časť otázok vytvorila AI z prednášok.</footer>
+</div>
+<script src="data/questions.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
