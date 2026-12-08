@@ -11,7 +11,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 let topic = 'all';
-function show(id) { ['home', 'test', 'result', 'cards'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id) { ['home', 'test', 'result', 'cards', 'learn'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 const pool = () => QUESTIONS.filter(q => topic === 'all' || q[0] === topic);
 
 /* ===== HOME ===== */
@@ -94,36 +94,62 @@ function finish() {
 }
 
 /* ===== CARDS ===== */
-let cs = [], ci = 0, known = 0;
-function startCards() {
-  cs = shuffle(CARDS.filter(c => topic === 'all' || c[0] === topic)); ci = 0; known = 0;
+// karta = { t: téma, q: otázka, a: odpoveď, html: či je odpoveď HTML }; čo vieš, sa ukladá do 'known'
+let cs = [], ci = 0, knownNow = 0, cardsFrom = 'home';
+function startCards(list, from) {
+  if (!list.length) return alert('Žiadne kartičky – všetko už vieš.');
+  cs = shuffle(list); ci = 0; knownNow = 0; cardsFrom = from ? 'learn' : 'home';
   show('cards'); renderCard();
 }
 function renderCard() {
-  if (ci >= cs.length) { $('cQ').textContent = `Hotovo – vedel si ${known} z ${cs.length}.`; $('cA').hidden = true; $('cShowRow').hidden = true; $('cRateRow').hidden = true; return; }
+  const total = new Set(cs.map(c => c.q)).size;
+  if (ci >= cs.length) {
+    $('cPos').textContent = 'Hotovo'; $('cTag').textContent = ''; $('cKnow').textContent = '';
+    $('cQ').textContent = `Hotovo – vedel si ${knownNow} z ${total} kartičiek.`;
+    $('cA').hidden = true; $('cShowRow').hidden = true; $('cRateRow').hidden = true; return;
+  }
   const c = cs[ci];
-  $('cPos').textContent = `Kartička ${ci + 1} / ${cs.length}`; $('cTag').textContent = c[0]; $('cKnow').textContent = `Vedel som: ${known}`;
-  $('cQ').textContent = c[1]; $('cA').textContent = c[2];
+  $('cPos').textContent = `Kartička ${ci + 1} / ${cs.length}`; $('cTag').textContent = c.t; $('cKnow').textContent = `Vedel som: ${knownNow}`;
+  $('cQ').textContent = c.q;
+  if (c.html) $('cA').innerHTML = c.a; else $('cA').textContent = c.a;
   $('cA').hidden = true; $('cShowRow').hidden = false; $('cRateRow').hidden = true;
 }
-function rate(k) { if (k) known++; else cs.push(cs[ci]); ci++; renderCard(); }
+function revealCard() { if (ci < cs.length && $('cA').hidden) { $('cA').hidden = false; $('cShowRow').hidden = true; $('cRateRow').hidden = false; } }
+function rate(k) {
+  if (ci >= cs.length || $('cA').hidden) return;
+  const c = cs[ci], known = store.get('known', []);
+  if (k) { knownNow++; if (!known.includes(c.q)) known.push(c.q); }
+  else { cs.push(c); const i = known.indexOf(c.q); if (i >= 0) known.splice(i, 1); }
+  store.set('known', known);
+  ci++; renderCard();
+}
+function startCardsHome() {
+  startCards(cardPool(topic));
+}
 
 /* ===== EVENTS ===== */
 const topicName = () => TOPICS.find(t => t[0] === topic)[1].replace(/^\S+ /, '');
 $('startBtn').onclick = () => startTest(shuffle(pool()).slice(0, +$('count').value), topic === 'all' ? 'Všetko' : topicName());
 $('wrongTestBtn').onclick = () => { const w = store.get('wrong', []); startTest(shuffle(QUESTIONS.filter(q => w.includes(q[1]))), 'Zlé otázky'); };
-$('cardsBtn').onclick = startCards;
+$('cardsBtn').onclick = startCardsHome;
+$('learnBtn').onclick = () => showLearn();
 $('clearBtn').onclick = () => { if (confirm('Zmazať históriu testov aj zoznam zlých otázok?')) { store.set('history', []); store.set('wrong', []); renderHome(); } };
 $('tNext').onclick = nextQ;
 $('tStop').onclick = finish;
 $('rRetry').onclick = () => startTest(shuffle(wrongList.map(w => QUESTIONS.find(q => q[1] === w.q.q))), 'Opakovanie chýb');
 $('rHome').onclick = () => { show('home'); renderHome(); };
-$('cShow').onclick = () => { $('cA').hidden = false; $('cShowRow').hidden = true; $('cRateRow').hidden = false; };
+$('cShow').onclick = revealCard;
 $('cYes').onclick = () => rate(true);
 $('cNo').onclick = () => rate(false);
-$('cStop').onclick = () => { show('home'); renderHome(); };
+$('cStop').onclick = () => { if (cardsFrom === 'learn') showLearn('blesk'); else { show('home'); renderHome(); } };
 $('themeBtn').onclick = () => { document.body.classList.toggle('dark'); store.set('light', !document.body.classList.contains('dark')); };
 document.addEventListener('keydown', e => {
+  if (!$('cards').hidden && !(e.target.matches && e.target.matches('input'))) {
+    if (e.key === ' ') { e.preventDefault(); revealCard(); }
+    else if (e.key === 'ArrowRight') rate(true);
+    else if (e.key === 'ArrowLeft') rate(false);
+    return;
+  }
   if ($('test').hidden) return;
   const k = '1234'.indexOf(e.key), opts = document.querySelectorAll('.opt');
   if (k >= 0 && opts[k] && !opts[k].disabled) opts[k].click();

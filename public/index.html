@@ -24,7 +24,7 @@
         <select id="count"><option>10</option><option selected>20</option><option>30</option><option value="999">Všetky</option></select>
       </div>
       <p class="muted small" id="selInfo"></p>
-      <a class="btn btn-grad" href="ucenie.html">📘 Učenie – študijný materiál a ťahák</a>
+      <button class="btn-grad" id="learnBtn">📘 Učenie – ťahák, nástroje a ⚡ bleskovky</button>
       <div class="grid3">
         <button class="btn-primary" id="startBtn">🎯 Spustiť test</button>
         <button class="btn-secondary" id="wrongTestBtn">❌ Test zo zlých otázok</button>
@@ -72,6 +72,78 @@
     </div>
   </section>
 
+  <!-- ===== UČENIE ===== -->
+  <section id="learn" hidden>
+    <div class="learn-head">
+      <h2>Učenie na zápočet 📘</h2>
+      <button class="nav-btn" onclick="show('home'); renderHome()">Domov</button>
+    </div>
+    <div class="learn-tabs">
+      <button data-tab="sheet" onclick="learnTab('sheet')">📋 Ťahák</button>
+      <button data-tab="tools" onclick="learnTab('tools')">🧰 Nástroje</button>
+      <button data-tab="blesk" onclick="learnTab('blesk')">⚡ Bleskovky</button>
+      <button data-tab="gloss" onclick="learnTab('gloss')">🔤 Skratky</button>
+    </div>
+
+    <div class="learn-pane" data-pane="sheet">
+      <div id="sheetChips" class="chips sheet-chips"></div>
+      <p class="muted small">Ťahák je zostavený z prednášok BM1, BM2 a Bezpečnosť od prvého riadku kódu. Pri každej téme môžeš hneď precvičiť jej otázky.
+        <a href="ucenie.html">📄 Celý študijný materiál na jednej stránke (aj na tlač)</a></p>
+      <div class="card learn-tips">
+        <strong>Najčastejšie chytáky</strong>
+        <ul>
+          <li>Lístky predané po skončení predaja = porušená <b>integrita</b>, nie dostupnosť.</li>
+          <li>DAC → dostupnosť, MAC → dôvernosť, RBAC → integrita.</li>
+          <li>SLE = AV × EF, ALE = SLE × ARO; opatrenie sa oplatí, ak TCO &lt; ALE.</li>
+          <li>Incremental = zmeny od <b>poslednej zálohy</b>, differential = zmeny od <b>poslednej full</b>. Snapshot nie je záloha.</li>
+          <li>SAST = vlastný kód, veľa FP · SCA = cudzie knižnice, málo FP, len známe zraniteľnosti.</li>
+        </ul>
+      </div>
+      <div class="vz-bar"><span></span><span>
+        <button class="chip" onclick="sheetToggleAll(true)">Rozbaliť všetko</button>
+        <button class="chip" onclick="sheetToggleAll(false)">Zbaliť</button></span></div>
+      <div id="learnSheet"></div>
+    </div>
+
+    <div class="learn-pane" data-pane="tools" hidden>
+      <div class="card">
+        <h3>🧮 Kalkulačka rizika (SLE / ALE)</h3>
+        <div class="tool-row">
+          <label>AV – hodnota assetu (€) <input id="rAV" type="number" value="11200" oninput="riskCalc()"></label>
+          <label>EF – strata (%) <input id="rEF" type="number" value="100" oninput="riskCalc()"></label>
+          <label>ARO – výskyty za rok <input id="rARO" type="number" value="5" step="0.1" oninput="riskCalc()"></label>
+          <label>TCO – opatrenie za rok (€) <input id="rTCO" type="number" value="50000" oninput="riskCalc()"></label>
+        </div>
+        <div id="riskOut"></div>
+        <button class="chip" onclick="riskPreset()">Príklad z prednášky: laptop</button>
+      </div>
+      <div class="card">
+        <h3>💾 Simulátor záloh – čo treba na obnovu</h3>
+        <div class="tool-row">
+          <label>Veľkosť dát (GB) <input id="bSize" type="number" value="500" oninput="backupSim()"></label>
+          <label>Denná zmena (%) <input id="bChange" type="number" value="5" oninput="backupSim()"></label>
+          <label>Havária v deň <select id="bDay" onchange="backupSim()">
+            <option value="1">Po</option><option value="2">Ut</option><option value="3" selected>St</option><option value="4">Št</option><option value="5">Pi</option><option value="6">So</option></select></label>
+        </div>
+        <div id="bOut"></div>
+      </div>
+    </div>
+
+    <div class="learn-pane" data-pane="blesk" hidden>
+      <p class="muted small">Kartičky po prednáškach: prečítaš otázku, odkryješ odpoveď a povieš, či si ju vedel (medzera = odkryť, ← nevedel, → vedel). Čo nevieš, príde znova.
+        ⚡ Bleskovka = rýchly test z 10 náhodných otázok danej prednášky.</p>
+      <div id="bleskList"></div>
+    </div>
+
+    <div class="learn-pane" data-pane="gloss" hidden>
+      <div class="card">
+        <input id="glossInput" type="text" autocomplete="off" placeholder="Hľadať skratku (napr. ALE, SAST, WORM)" oninput="renderGloss()">
+        <p class="muted small" id="glossInfo"></p>
+        <div id="glossList"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== CARDS ===== -->
   <section id="cards" hidden>
     <div class="card">
@@ -83,13 +155,16 @@
         <button class="btn-danger" id="cNo">Nevedel som</button>
         <button class="btn-secondary" id="cYes">Vedel som</button>
       </div>
-      <div class="action-row"><button class="nav-btn" id="cStop">Domov</button></div>
+      <div class="action-row"><button class="nav-btn" id="cStop">Späť</button></div>
+      <p class="muted small center">Klávesy: medzera odkryť · ← nevedel · → vedel</p>
     </div>
   </section>
 
   <footer class="muted small center">Otázky sú zhrnutím prednášok BZM a slúžia na študijné účely. Časť otázok vytvorila AI z prednášok.</footer>
 </div>
 <script src="data/questions.js"></script>
+<script src="data/learn.js"></script>
 <script src="js/script.js"></script>
+<script src="js/learn.js"></script>
 </body>
 </html>

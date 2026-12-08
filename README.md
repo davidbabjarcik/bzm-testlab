@@ -19,7 +19,12 @@ Je to sesterská aplikácia ku [Genči OS TestLab](https://github.com/davidbabja
 - ✅ Hneď po odpovedi vidíš, či je správna, aj s krátkym vysvetlením
 - ❌ Zlé otázky sa ukladajú – z nich sa dá spustiť samostatný test
 - 🃏 Kartičky s otvorenými otázkami (odkryješ odpoveď a povieš, či si vedel)
-- 📘 Učenie – celý študijný materiál s ťahákom skratiek
+- 📘 **Učenie** (ako v Genči OS TestLab):
+  - 📋 **Ťahák** po prednáškach – rozbaľovacie témy, najčastejšie chytáky a pri každej téme tlačidlo **Precvičiť túto tému**
+  - 🧰 **Nástroje** – kalkulačka rizika (SLE, ALE, oplatí sa opatrenie?) a simulátor záloh (full / incremental / differential: čo treba na obnovu a koľko miesta zaberú)
+  - ⚡ **Bleskovky** – kartičky po prednáškach s pokrokom „viem“, opakovanie len neznámych a rýchla bleskovka z 10 otázok
+  - 🔤 **Skratky** – vyhľadávanie v skratkách (ALE, SAST, WORM…)
+  - 📄 celý študijný materiál na jednej stránke (aj na tlač)
 - 📈 História testov, svetlá aj tmavá téma, ovládanie klávesmi 1–4 a Enter
 
 ## Spustenie
