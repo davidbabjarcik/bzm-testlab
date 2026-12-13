@@ -2,7 +2,7 @@
 let v = 'web verzia';
 
 const $ = id => document.getElementById(id);
-const TOPICS = [['all', 'Všetko'], ['BM1', '🔐 BM1 – princípy a riziká'], ['BM2', '💾 BM2 – zálohovanie'], ['Kód', '🧑‍💻 Bezpečnosť v kóde']];
+const TOPICS = [['all', 'Všetko'], ['BM1', '🔐 BM1 – princípy a riziká'], ['BM2', '💾 BM2 – zálohovanie'], ['Kód', '🧑‍💻 Bezpečnosť v kóde'], ['Skúška', '🎓 Skúška']];
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem('bzm_' + k)) ?? d; } catch { return d; } },
   set: (k, val) => localStorage.setItem('bzm_' + k, JSON.stringify(val)),
@@ -83,7 +83,7 @@ function finish() {
   if (!done) { show('home'); renderHome(); return; }
   const p = Math.round(good / done * 100);
   $('rScore').textContent = p + ' %';
-  $('rGrade').textContent = p >= 90 ? 'Výborne, na zápočet si pripravený.' : p >= 75 ? 'Dobre, zopakuj si chybné otázky.' : p >= 50 ? 'Ešte to chce opakovanie.' : 'Prečítaj si znova Učenie a skús to znova.';
+  $('rGrade').textContent = p >= 90 ? 'Výborne, si pripravený.' : p >= 75 ? 'Dobre, zopakuj si chybné otázky.' : p >= 50 ? 'Ešte to chce opakovanie.' : 'Prečítaj si znova Učenie a skús to znova.';
   $('rSum').textContent = `Zodpovedané ${done} z ${qs.length} · správne ${good} · nesprávne ${wrongList.length}`;
   $('rWrongCard').hidden = !wrongList.length; $('rRetry').hidden = !wrongList.length;
   $('rWrong').innerHTML = wrongList.map(w => `<div class="wrong"><b>${esc(w.q.q)}</b><br><span class="y">Tvoja odpoveď: ${esc(w.your)}</span><br><span class="c">Správne: ${esc(w.q.ok)}</span></div>`).join('');

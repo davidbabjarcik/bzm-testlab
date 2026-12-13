@@ -36,6 +36,7 @@ function renderSheet(sec) {
           <h4>${it.name}</h4>
           ${it.sig ? `<pre class="learn-sig">${esc(it.sig)}</pre>` : ''}
           ${it.about ? `<p>${it.about}</p>` : ''}
+          ${it.html || ''}
           ${it.table ? `<table class="learn-table">${it.table.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>` : ''}
           ${it.notes ? `<ul>${it.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
         </div>`).join('')}
@@ -52,7 +53,7 @@ function sheetToggleAll(open) { document.querySelectorAll('.learn-topic').forEac
 // kartičky = otvorené otázky + testové otázky (otázka → správna odpoveď s vysvetlením)
 function cardPool(sec) {
   return [
-    ...CARDS.filter(c => sec === 'all' || c[0] === sec).map(c => ({ t: c[0], q: c[1], a: c[2] })),
+    ...CARDS.filter(c => sec === 'all' || c[0] === sec).map(c => ({ t: c[0], q: c[1], a: c[2], html: !!c[3] })),
     ...QUESTIONS.filter(q => sec === 'all' || q[0] === sec).map(q => ({ t: q[0], q: q[1], a: `<b>${esc(q[2])}</b><br><span class="muted">${esc(q[4])}</span>`, html: true })),
   ];
 }

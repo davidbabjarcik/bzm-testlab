@@ -1,6 +1,6 @@
 # BZM TestLab
 
-**BZM TestLab** je jednoduchá webová aplikácia na precvičovanie na zápočet z predmetu **Bezpečnostný manažment (BZM)**.
+**BZM TestLab** je jednoduchá webová aplikácia na precvičovanie na zápočet a skúšku z predmetu **Bezpečnostný manažment (BZM)**.
 
 🌐 **Webová verzia:** https://davidbabjarcik.github.io/bzm-testlab/
 (história testov a zlé otázky sa ukladajú v prehliadači)
@@ -12,6 +12,8 @@ Je to sesterská aplikácia ku [Genči OS TestLab](https://github.com/davidbabja
 - 🔐 **BM1** – CIA a DAD triáda, IAAA, autentifikácia, modely kontroly prístupu (DAC, MAC, RBAC, ABAC), riziko a jeho riadenie, SLE/ALE, kategórie kontrol, GDPR a NIS2
 - 💾 **BM2** – zálohovanie: full, incremental, differential, snapshot, stratégia 3-2-1 a 3-2-1-1-0
 - 🧑‍💻 **Bezpečnosť od prvého riadku kódu** – DevSecOps, AppSec, shift-left, CVE/CWE/CVSS/EPSS, OWASP, SAST, SCA, SBOM
+
+- 🎓 **Skúška** – 50 otvorených otázok (21 kapitol) s vypracovanými odpoveďami ako kartičky a ťahák, plus 50 testových otázok. Odpovede vypracovala AI; hlavný zdroj (Makatura, I.: Základy bezpečnostných opatrení, 2024) s nimi nebol porovnaný, preto si ich over.
 
 ## Funkcie
 
