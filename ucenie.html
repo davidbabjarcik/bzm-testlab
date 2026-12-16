@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BZM – študijný materiál na zápočet</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1d232b; --muted:#5b6672; --line:#e2e6eb;
+    --c1:#2563eb; --c1s:#e8effd;   /* BM1 */
+    --c2:#0f8a6a; --c2s:#e4f4ef;   /* BM2 */
+    --c3:#b4530f; --c3s:#fbeee3;   /* Kód */
+    --c4:#6d4bc4; --c4s:#efeafb;   /* Ťahák/otázky */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  nav{position:sticky;top:0;height:100vh;overflow:auto;background:#111827;color:#cbd5e1;padding:22px 16px}
+  nav h1{font-size:15px;color:#fff;margin:0 0 4px}
+  nav .sub{font-size:12px;color:#94a3b8;margin-bottom:18px}
+  nav a{display:block;color:#cbd5e1;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:13.5px}
+  nav a:hover{background:#1f2937;color:#fff}
+  nav a.l2{padding-left:20px;font-size:12.5px;color:#94a3b8}
+  nav .grp{margin-top:12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;padding:0 8px}
+  main{padding:34px 44px 80px;max-width:1080px}
+  header.title{margin-bottom:26px}
+  header.title h1{font-size:30px;margin:0 0 6px}
+  header.title p{margin:0;color:var(--muted)}
+  section.part{margin:40px 0 0}
+  .part > h2{font-size:24px;margin:0 0 6px;padding:14px 18px;border-radius:10px;color:#fff}
+  .bm1 > h2{background:var(--c1)} .bm2 > h2{background:var(--c2)} .kod > h2{background:var(--c3)} .tah > h2,.qa > h2{background:var(--c4)}
+  .lead{color:var(--muted);margin:10px 2px 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0;break-inside:avoid}
+  .card h3{margin:0 0 10px;font-size:17.5px}
+  .bm1 .card h3{color:var(--c1)} .bm2 .card h3{color:var(--c2)} .kod .card h3{color:var(--c3)} .tah .card h3,.qa .card h3{color:var(--c4)}
+  ul,ol{margin:6px 0;padding-left:22px} li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f3f6;font-weight:600}
+  .bm1 th{background:var(--c1s)} .bm2 th{background:var(--c2s)} .kod th{background:var(--c3s)} .tah th{background:var(--c4s)}
+  .key{border-left:4px solid var(--c4);background:var(--c4s);padding:10px 14px;border-radius:6px;margin:10px 0}
+  .bm1 .key{border-color:var(--c1);background:var(--c1s)} .bm2 .key{border-color:var(--c2);background:var(--c2s)} .kod .key{border-color:var(--c3);background:var(--c3s)}
+  .formula{font-family:Consolas,"Cascadia Mono",monospace;background:#0f172a;color:#e2e8f0;padding:10px 14px;border-radius:8px;display:inline-block;margin:4px 0}
+  .tag{display:inline-block;font-size:11.5px;background:#fff3cd;color:#7a5a00;border:1px solid #f1d98a;border-radius:4px;padding:0 6px;margin-left:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafbfc}
+  .mini b{display:block;margin-bottom:2px}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .flow span{background:var(--c3s);border:1px solid #efc9a8;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+  .flow i{color:var(--muted);font-style:normal}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px}
+  /* Q&A */
+  .qa-tools{display:flex;gap:8px;margin:10px 0 14px}
+  .qa-tools button{font:inherit;border:1px solid var(--c4);background:#fff;color:var(--c4);border-radius:8px;padding:6px 12px;cursor:pointer}
+  .qa-tools button:hover{background:var(--c4s)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0;break-inside:avoid}
+  .q .qt{padding:11px 16px;cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+  .q .qt .n{flex:none;background:var(--c4);color:#fff;border-radius:50%;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .q .qt .tg{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500;white-space:nowrap}
+  .q .ans{display:none;padding:0 16px 12px 50px;color:#2b3440}
+  .q.open .ans{display:block}
+  .q.open .qt{color:var(--c4)}
+  .print-only{display:none}
+  /* Test */
+  .tsetup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  .tsetup label{font-size:14px;display:flex;gap:6px;align-items:center}
+  .tsetup select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border:0;background:var(--c4);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+  .btn:hover{filter:brightness(1.1)} .btn.ghost{background:#fff;color:var(--c4);border:1px solid var(--c4)}
+  .btn:disabled{opacity:.45;cursor:default;filter:none}
+  .tbar{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+  .prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+  .prog div{height:100%;background:var(--c4);width:0;transition:width .25s}
+  .tq{font-size:17px;font-weight:600;margin:4px 0 14px}
+  .opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--c4);background:var(--c4s)}
+  .opt:disabled{cursor:default;color:var(--ink)}
+  .opt.ok{border-color:#16a34a;background:#e8f7ee}
+  .opt.bad{border-color:#dc2626;background:#fdecec}
+  .opt .k{display:inline-block;width:22px;font-weight:700;color:var(--muted)}
+  .fb{margin:12px 0 4px;padding:10px 14px;border-radius:8px;display:none}
+  .fb.ok{display:block;background:#e8f7ee;border-left:4px solid #16a34a}
+  .fb.bad{display:block;background:#fdecec;border-left:4px solid #dc2626}
+  .tnav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+  .score{font-size:40px;font-weight:800;color:var(--c4);margin:4px 0}
+  .tsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+  .wrong{border-left:4px solid #dc2626;background:#fff;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:14px}
+  .wrong .y{color:#b91c1c} .wrong .c{color:#15803d}
+  @media print{#test{display:none!important}}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} nav{position:static;height:auto} main{padding:20px} .grid2,.grid3{grid-template-columns:1fr}}
+  @media print{
+    @page{size:A4;margin:14mm 12mm}
+    body{background:#fff;font-size:11.5pt}
+    .layout{display:block} nav,.qa-tools,.no-print{display:none!important}
+    main{padding:0;max-width:none}
+    .print-only{display:block}
+    section.part{break-before:page;margin-top:0}
+    section.part.first{break-before:auto}
+    .part > h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th,.key,.flow span,.formula,.q .qt .n,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{border-color:#d5dae0}
+    .q .ans{display:block}
+    .q .qt .tg{display:none}
+    table{font-size:10.5pt}
+    tr{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <a href="index.html" style="margin:-6px 0 10px;color:#93c5fd">← späť do BZM TestLab</a>
+  <h1>BZM – zápočet</h1>
+  <div class="sub">Bezpečnostný manažment</div>
+  <a href="#prehlad">Prehľad</a>
+  <div class="grp">BM1 – princípy</div>
+  <a class="l2" href="#bm1-pojmy">InfoSec vs IT vs kyber</a>
+  <a class="l2" href="#bm1-cia">CIA a DAD triáda</a>
+  <a class="l2" href="#bm1-iaaa">IAAA a autentifikácia</a>
+  <a class="l2" href="#bm1-ac">Modely kontroly prístupu</a>
+  <a class="l2" href="#bm1-riziko">Riziko a analýza</a>
+  <a class="l2" href="#bm1-cyklus">Cyklus riadenia rizík</a>
+  <a class="l2" href="#bm1-metriky">Metriky SLE / ALE</a>
+  <a class="l2" href="#bm1-kontroly">Kategórie a typy kontrol</a>
+  <a class="l2" href="#bm1-zakony">Zákony a regulácie</a>
+  <div class="grp">BM2 – zálohovanie</div>
+  <a class="l2" href="#bm2-uvod">Význam zálohovania</a>
+  <a class="l2" href="#bm2-typy">Typy záloh</a>
+  <a class="l2" href="#bm2-vyber">Výber typu</a>
+  <a class="l2" href="#bm2-321">3-2-1 a 3-2-1-1-0</a>
+  <div class="grp">Bezpečnosť v kóde</div>
+  <a class="l2" href="#kod-devsecops">DevSecOps</a>
+  <a class="l2" href="#kod-appsec">AppSec a shift-left</a>
+  <a class="l2" href="#kod-testy">Black / grey / white box</a>
+  <a class="l2" href="#kod-skratky">CVE, CWE, CVSS, EPSS</a>
+  <a class="l2" href="#kod-owasp">OWASP</a>
+  <a class="l2" href="#kod-sast">SAST</a>
+  <a class="l2" href="#kod-sca">SCA</a>
+  <a class="l2" href="#kod-sbom">SBOM</a>
+  <div class="grp">Opakovanie</div>
+  <a href="#tahak">Ťahák – skratky</a>
+  <a href="#otazky">Otázky na samotestovanie</a>
+  <a href="#test">Test (výber odpovede)</a>
+</nav>
+
+<main>
+<header class="title">
+  <h1>BZM – študijný materiál na zápočet</h1>
+  <p>Bezpečnostný manažment · BM1 Základné princípy kyberbezpečnosti · BM2 Zálohovanie · Bezpečnosť od prvého riadku kódu</p>
+</header>
+
+<section class="part first" id="prehlad">
+  <div class="card">
+    <h3>Ako sa učiť</h3>
+    <ol>
+      <li>Prečítaj si kapitoly BM1, BM2 a Bezpečnosť v kóde. Zvýraznené rámčeky sú to najdôležitejšie.</li>
+      <li>Prejdi si <a href="#tahak">ťahák so skratkami</a>.</li>
+      <li>Otestuj sa v <a href="#otazky">otázkach</a>. Odpoveď sa ukáže po kliknutí na otázku.</li>
+    </ol>
+    <p style="margin:8px 0 0">Niektoré slajdy boli iba obrázky (DAD triáda, OWASP Top 10, štatistiky). Ich obsah je doplnený a označený <span class="tag">doplnené</span> – over si ho so slajdom.</p>
+  </div>
+</section>
+
+<!-- ============================ BM1 ============================ -->
+<section class="part bm1" id="bm1">
+  <h2>BM1 – Základné princípy kyberbezpečnosti</h2>
+
+  <div class="card" id="bm1-pojmy">
+    <h3>Informačná vs IT vs kyberbezpečnosť</h3>
+    <div class="grid3">
+      <div class="mini"><b>Informačná bezpečnosť (InfoSec)</b>Všetky informácie: dokumenty, hlasové nahrávky, duševné vlastníctvo.</div>
+      <div class="mini"><b>IT bezpečnosť</b>Hardvér, softvér, firmvér, siete, spracúvané dáta.</div>
+      <div class="mini"><b>Kyberbezpečnosť</b>Všetko z IT bezpečnosti, čo je dostupné cez internet (dnes väčšina IT assetov).</div>
+    </div>
+    <div class="key"><b>Zákonná definícia</b> (zákon č. 69/2018 Z. z., § 3): kybernetická bezpečnosť je stav, v ktorom siete a informačné systémy dokážu na určitom stupni spoľahlivosti odolávať konaniu, ktoré ohrozuje <b>dostupnosť, pravosť, integritu alebo dôvernosť</b> údajov alebo súvisiacich služieb.</div>
+  </div>
+
+  <div class="card" id="bm1-cia">
+    <h3>CIA triáda a DAD triáda</h3>
+    <p>CIA (aj AIC) je základný kameň celej kyberbezpečnosti. DAD triáda je jej opak – útoky na jednotlivé princípy.</p>
+    <table>
+      <tr><th>Princíp (CIA)</th><th>Význam</th><th>Opatrenia</th><th>Porušenie (DAD)</th></tr>
+      <tr><td><b>Dôvernosť</b><br>Confidentiality</td><td>K informáciám majú prístup iba oprávnené osoby</td><td>Šifrovanie, heslá</td><td>Disclosure – prezradenie</td></tr>
+      <tr><td><b>Integrita</b><br>Integrity</td><td>Informácie sú úplné, presné a nezmenené neautorizovaným zásahom</td><td>Kontrolné súčty (checksums), digitálne podpisy</td><td>Alteration – zmena</td></tr>
+      <tr><td><b>Dostupnosť</b><br>Availability</td><td>Systémy a dáta sú k dispozícii oprávneným vždy, keď ich potrebujú</td><td>Záložné servery, load balancing, zálohovanie</td><td>Destruction / Downtime</td></tr>
+    </table>
+    <div class="key"><b>Príklad z prednášky:</b> predaj vstupeniek končil o 23:59, niekto ich kúpil o 1:37 ďalšieho dňa → porušená <b>integrita</b> (systém nefungoval podľa pravidiel).</div>
+    <p><b>Stavy dát (dôvernosť):</b></p>
+    <table>
+      <tr><th>Stav</th><th>Popis</th><th>Ochrana</th></tr>
+      <tr><td>Data at rest</td><td>Uložené, aktívne nepoužívané</td><td>Šifrovanie</td></tr>
+      <tr><td>Data in transit</td><td>Dáta „cestujúce“ sieťou</td><td>End-to-end šifrovanie</td></tr>
+      <tr><td>Data in use</td><td>Aktívne používané</td><td>Need-to-know, least privilege</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="bm1-iaaa">
+    <h3>IAAA model</h3>
+    <ol>
+      <li><b>Identification</b> – kto som (meno, ID, username, karta). Základ pre ďalšie kroky.</li>
+      <li><b>Authentication</b> – dokáž, že si to ty. Vždy by sa mala používať viacfaktorová autentifikácia (MFA/2FA, napr. MS/Google Authenticator).</li>
+      <li><b>Authorization</b> – čo smie používateľ robiť po úspešnej autentifikácii. Riadi sa modelom kontroly prístupu.</li>
+      <li><b>Accountability</b> (auditing, accounting) – sledovanie a zaznamenávanie činností: logy, audit, forenzná analýza. Zabezpečuje <b>non-repudiation (nepopierateľnosť)</b>.</li>
+    </ol>
+    <table>
+      <tr><th>Typ</th><th>Faktor</th><th>Vlastnosti</th><th>Príklady</th></tr>
+      <tr><td>Type 1</td><td>Knowledge – niečo, čo vieš</td><td>Najlacnejší, najľahšie kompromitovateľný</td><td>Heslo, PIN, vzor</td></tr>
+      <tr><td>Type 2</td><td>Possession – niečo, čo máš</td><td>Najpoužívanejší pri 2FA</td><td>OTP, „magické“ odkazy, aplikácie</td></tr>
+      <tr><td>Type 3</td><td>Inherence – niečo, čím si</td><td>Najdrahší, najťažšie kompromitovateľný (ale biometria sa nedá zmeniť)</td><td>Odtlačky, sken sietnice, chôdza</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="mini"><b>Least privilege</b>Minimálna možná úroveň prístupu – „nie menej, nie viac“.</div>
+      <div class="mini"><b>Need-to-know</b>Iba tie dáta, ktoré používateľ práve potrebuje.</div>
+    </div>
+  </div>
+
+  <div class="card" id="bm1-ac">
+    <h3>Modely kontroly prístupu</h3>
+    <table>
+      <tr><th>Model</th><th>Kto rozhoduje</th><th>Typické použitie</th><th>Najdôležitejšie</th></tr>
+      <tr><td><b>DAC</b><br>Discretionary</td><td>Vlastník zdroja; flexibilný, ale menej bezpečný</td><td>Oprávnenia súborov vo Windows/Linux</td><td>Dostupnosť</td></tr>
+      <tr><td><b>MAC</b><br>Mandatory</td><td>Centrálna autorita podľa politík a klasifikácie; používateľ nemôže meniť práva</td><td>Armáda: Unclassified → Confidential → Secret → Top Secret; labels (objekty), clearance (subjekty)</td><td>Dôvernosť</td></tr>
+      <tr><td><b>RBAC</b><br>Role-Based</td><td>Oprávnenia viazané na role (študent, učiteľ, admin)</td><td>Firemné aplikácie, veľké systémy</td><td>Integrita</td></tr>
+      <tr><td><b>ABAC</b><br>Attribute-Based</td><td>Atribúty subjektu, objektu a prostredia; flexibilnejšie než RBAC (aj PBAC/CBAC)</td><td>Moderný trend</td><td>–</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="mini"><b>Context-based</b>Rozhoduje kontext: čas, miesto, zariadenie, sieť, spôsob prihlásenia (IAM, Zero Trust). Prístup zo zahraničia sa zablokuje.</div>
+      <div class="mini"><b>Content-based</b>Rozhoduje obsah: NGFW, DLP. Zakáže nahranie súboru s citlivými údajmi.</div>
+    </div>
+  </div>
+
+  <div class="card" id="bm1-riziko">
+    <h3>Riziko</h3>
+    <p>Riziko = pravdepodobnosť, že <b>hrozba</b> zneužije <b>zraniteľnosť</b> a spôsobí škodu.</p>
+    <div class="formula">Riziko = Hrozba × Zraniteľnosť &nbsp;(aj Pravdepodobnosť × Dopad)</div><br>
+    <div class="formula">Celkové riziko = Hrozba × Zraniteľnosť × Hodnota assetu</div><br>
+    <div class="formula">Zostatkové riziko = Celkové riziko − Opatrenia</div>
+    <ul>
+      <li><b>Zostatkové (residual) riziko</b> – čo ostane po opatreniach.</li>
+      <li><b>Sekundárne riziko</b> – nové riziko vytvorené samotnými opatreniami.</li>
+    </ul>
+    <table>
+      <tr><th>Analýza</th><th>Hodnotenie</th><th>Plusy</th><th>Mínusy</th></tr>
+      <tr><td>Kvalitatívna</td><td>Subjektívne: nízke / stredné / vysoké, riziková matica</td><td>Jednoduchá, rýchla, aj bez presných dát</td><td>Menej presná, odhady</td></tr>
+      <tr><td>Kvantitatívna</td><td>Číselné, objektívne metriky</td><td>Presné porovnanie a prioritizácia</td><td>Časovo náročná</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="mini"><b>Due Diligence (DD)</b>Zisťovanie a vyhodnotenie rizík pred rozhodnutím – preventívna fáza.</div>
+      <div class="mini"><b>Due Care (DC)</b>Konanie na základe DD, zavedenie opatrení – implementačná fáza.</div>
+    </div>
+  </div>
+
+  <div class="card" id="bm1-cyklus">
+    <h3>Cyklus riadenia rizík (iteratívny)</h3>
+    <ol>
+      <li><b>Identifikácia</b> – hrozby, zraniteľnosti, dopady, minulé incidenty; scope; risk appetite; vzniká <b>risk register</b>.</li>
+      <li><b>Hodnotenie</b> – hodnota aktív, pravdepodobnosť a dopad, závažnosť, prioritizácia; najprv kvalitatívne, pri vysokých rizikách kvantitatívne.</li>
+      <li><b>Reakcia a mitigácia</b> – výber opatrení (pozor na sekundárne riziko).</li>
+      <li><b>Monitoring a reporting</b> – kontinuálne overovanie, odhaľovanie nových rizík.</li>
+    </ol>
+    <table>
+      <tr><th>Stratégia</th><th>Význam</th></tr>
+      <tr><td>Mitigation / reduction</td><td>Zníženie rizika opatreniami</td></tr>
+      <tr><td>Transference / sharing</td><td>Prenesenie (poistenie, outsourcing)</td></tr>
+      <tr><td>Avoidance</td><td>Vyhnutie sa činnosti</td></tr>
+      <tr><td>Acceptance</td><td>Vedomé prijatie rizika</td></tr>
+      <tr><td>Rejection</td><td>Ignorovanie rizika (neprijateľné)</td></tr>
+    </table>
+    <table>
+      <tr><th>Indikátor</th><th>Čo meria</th><th>Príklad</th></tr>
+      <tr><td>KGI – Key Goal Indicator</td><td>Dosiahnutie cieľa</td><td>Znížiť kliknutia na phishing o 30 %</td></tr>
+      <tr><td>KPI – Key Performance Indicator</td><td>Výkon procesu / opatrenia</td><td>Firewall zachytí 80 % phishingu</td></tr>
+      <tr><td>KRI – Key Risk Indicator</td><td>Úroveň vystavenia riziku</td><td>Rizikovosť aktivity 8/10</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="bm1-metriky">
+    <h3>Kvantitatívne metriky</h3>
+    <div class="formula">SLE = AV × EF</div> &nbsp; <div class="formula">ALE = SLE × ARO</div>
+    <table>
+      <tr><th>Skratka</th><th>Význam</th></tr>
+      <tr><td>AV – Asset Value</td><td>Hodnota assetu</td></tr>
+      <tr><td>EF – Exposure Factor</td><td>Aká časť hodnoty sa stratí</td></tr>
+      <tr><td>SLE – Single Loss Expectancy</td><td>Strata pri jednom výskyte</td></tr>
+      <tr><td>ARO – Annual Rate of Occurrence</td><td>Počet výskytov za rok</td></tr>
+      <tr><td>ALE – Annualized Loss Expectancy</td><td>Očakávaná ročná strata</td></tr>
+      <tr><td>TCO – Total Cost of Ownership</td><td>Ročná cena opatrenia</td></tr>
+    </table>
+    <div class="key"><b>Príklad – laptop zamestnanca:</b> AV = 1 200 € + 10 000 € dáta = 11 200 €; EF = 100 % → SLE = 11 200 €; ARO = 5 → ALE = 56 000 €. Poistenie TCO = 50 000 €/rok &lt; ALE → <b>oplatí sa</b> (ROI).</div>
+  </div>
+
+  <div class="card" id="bm1-kontroly">
+    <h3>Kategórie a typy kontrol</h3>
+    <table>
+      <tr><th>Kategória</th><th>Popis</th><th>Príklady</th></tr>
+      <tr><td>Administratívne (direktívne)</td><td>Politiky, procedúry, nariadenia</td><td>Password policy, clean desk policy</td></tr>
+      <tr><td>Technické (logické)</td><td>Softvér, hardvér</td><td>ACL, firewall, šifrovanie</td></tr>
+      <tr><td>Fyzické</td><td>Obmedzenie fyzického prístupu</td><td>Zámky, ploty, turnikety</td></tr>
+    </table>
+    <table>
+      <tr><th>Typ</th><th>Funkcia</th></tr>
+      <tr><td>Preventívne</td><td>Zabránia vzniku incidentu</td></tr>
+      <tr><td>Detekčné</td><td>Odhalia incident počas neho alebo po ňom</td></tr>
+      <tr><td>Korekčné</td><td>Napravia následky</td></tr>
+      <tr><td>Obnovovacie (recovery)</td><td>Obnovia prevádzku</td></tr>
+      <tr><td>Odstrašujúce (deterrent)</td><td>Odradia útočníka</td></tr>
+      <tr><td>Kompenzačné</td><td>Náhradné opatrenie, keď primárne nie je možné <span class="tag">doplnené</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="bm1-zakony">
+    <h3>Zákony a regulácie</h3>
+    <table>
+      <tr><th>Právny rámec</th><th>Účel</th><th>Obeť</th></tr>
+      <tr><td>Trestné právo (Criminal)</td><td>Potrestať a odradiť páchateľa</td><td>Spoločnosť</td></tr>
+      <tr><td>Občianske právo (Civil)</td><td>Pokuty, kompenzácie</td><td>Osoba, skupina, organizácia</td></tr>
+      <tr><td>Správne právo (Administrative)</td><td>Pravidlá vládnych organizácií (FDA, HIPAA)</td><td>–</td></tr>
+      <tr><td>Súkromné regulácie</td><td>Priemyselné štandardy (ISO, NIST)</td><td>–</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="mini"><b>GDPR (EÚ)</b>Ochrana osobných údajov fyzických osôb. V SR <b>zákon č. 18/2018 Z. z.</b> o ochrane osobných údajov.</div>
+      <div class="mini"><b>NIS / NIS2 (EÚ)</b>Poskytovatelia základných a digitálnych služieb: riadenie rizík, hlásenie incidentov, audit, manažér KB. V SR <b>zákon č. 69/2018 Z. z.</b> o kybernetickej bezpečnosti.</div>
+    </div>
+    <ul>
+      <li>Regulácie a nariadenia: HIPAA, ECPA, FDA, Patriot Act, CFAA, PCI-DSS, MiCA.</li>
+      <li>Štandardy a normy: NIST, ISO/IEC, ITIL, DORA.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ BM2 ============================ -->
+<section class="part bm2" id="bm2">
+  <h2>BM2 – Zálohovanie</h2>
+
+  <div class="card" id="bm2-uvod">
+    <h3>Význam zálohovania</h3>
+    <p>Zálohovanie je vytváranie a uchovávanie kópií dát, systémov alebo konfigurácií na samostatnom médiu, aby sa dali obnoviť po strate, poškodení alebo útoku.</p>
+    <div class="key">Najdôležitejší prvok <b>DR (disaster recovery) plánu</b>. Podporuje hlavne <b>dostupnosť</b> z CIA. Zálohy treba šifrovať.</div>
+    <p>Právny rámec: zákon č. 18/2018 Z. z., zákon č. 69/2018 Z. z., GDPR čl. 25 a 32, NIS2.</p>
+  </div>
+
+  <div class="card" id="bm2-typy">
+    <h3>Typy záloh</h3>
+    <table>
+      <tr><th>Typ</th><th>Čo zálohuje</th><th>Výhody</th><th>Nevýhody</th><th>Kedy</th></tr>
+      <tr><td><b>Full</b></td><td>Úplnú kópiu všetkých dát; každá záloha je nezávislá</td><td>Najrýchlejšia obnova, nezávislosť, jednoduchosť</td><td>Pomalé zálohovanie, najviac úložiska</td><td>Malé objemy, kritické dáta; v kombinácii</td></tr>
+      <tr><td><b>Incremental</b></td><td>Zmeny od <b>poslednej zálohy</b> (full alebo incremental)</td><td>Najmenej miesta, najrýchlejšie zálohovanie</td><td><b>Najpomalšia obnova</b>, riziko zlyhania reťazca, zložitá správa</td><td>Obrovské objemy dát, spolu s full</td></tr>
+      <tr><td><b>Differential</b></td><td>Zmeny od <b>poslednej full</b> zálohy</td><td>Rýchlejšia obnova ako incremental, stabilnejšia</td><td>Viac miesta ako incremental, záloha rastie</td><td>Stredné až veľké dáta, zdravotníctvo, korporácie</td></tr>
+      <tr><td><b>Snapshot</b></td><td>Okamžitý read-only obraz stavu dát / VM</td><td>Okamžitý</td><td><b>Nie je záloha</b> – odkazuje na pôvodné dáta</td><td>Rýchle body návratu</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="mini"><b>Obnova z incremental</b>Posledná full + <u>všetky</u> následné incremental zálohy.</div>
+      <div class="mini"><b>Obnova z differential</b>Posledná full + <u>posledná</u> differential záloha.</div>
+    </div>
+    <p>Snapshot funguje cez <b>Copy-on-Write (CoW)</b>: „pointre“ na originálne dáta, pri zmene sa ukladá iba delta.</p>
+  </div>
+
+  <div class="card" id="bm2-vyber">
+    <h3>Ako vybrať typ</h3>
+    <table>
+      <tr><th>Faktor</th><th>Full</th><th>Incremental</th><th>Differential</th></tr>
+      <tr><td>Objem dát</td><td>Malé sady</td><td>Rozsiahle, časté zmeny</td><td>Stredné až veľké</td></tr>
+      <tr><td>Čas obnovy</td><td>Najrýchlejší</td><td>Najpomalší</td><td>Stredný</td></tr>
+      <tr><td>Úložisko</td><td>Najviac</td><td>Najmenej</td><td>Stredne</td></tr>
+      <tr><td>Frekvencia</td><td>Zriedkavo (dlhé okno)</td><td>Najčastejšie</td><td>Stredne často</td></tr>
+      <tr><td>Kritickosť dát</td><td>Vysoko kritické</td><td>Menej kritické</td><td>Stredne kritické</td></tr>
+      <tr><td>Náklady</td><td>Vysoké na úložisko</td><td>Lacné úložisko, náročnejšie nástroje</td><td>Vyvážené</td></tr>
+    </table>
+    <div class="key"><b>Najbežnejšia prax:</b> pravidelná full záloha (týždenne alebo mesačne) + denná (či častejšia) incremental záloha.</div>
+  </div>
+
+  <div class="card" id="bm2-321">
+    <h3>Stratégia 3-2-1 a 3-2-1-1-0</h3>
+    <table>
+      <tr><th>Číslo</th><th>Význam</th><th>Príklad</th></tr>
+      <tr><td><b>3</b></td><td>Tri kópie dát: originál + 2 zálohy</td><td>Produkčný on-prem server</td></tr>
+      <tr><td><b>2</b></td><td>Dva rôzne typy médií</td><td>Záložné HDD v budove</td></tr>
+      <tr><td><b>1</b></td><td>Jedna kópia mimo lokality (off-site)</td><td>AWS cloud</td></tr>
+      <tr><td><b>1</b></td><td>Jedna nemenná (immutable) alebo air-gapped záloha</td><td>WORM, air-gap, Azure immutable blob storage</td></tr>
+      <tr><td><b>0</b></td><td>Nula chýb pri overení zálohy</td><td>Kontrola integrity, test obnovy, overenie metadát, automatizácia</td></tr>
+    </table>
+    <div class="key">Prvé tri čísla = štandard <b>3-2-1</b>. Moderný trend <b>3-2-1-1-0</b> pridáva immutable zálohu (ransomvér ju nezmení) a pravidelné overovanie obnovy. <b>WORM</b> = Write Once Read Many.</div>
+  </div>
+</section>
+
+<!-- ============================ KÓD ============================ -->
+<section class="part kod" id="kod">
+  <h2>Bezpečnosť od prvého riadku kódu</h2>
+  <p class="lead">Bezpečnosť treba riešiť od úplného začiatku (fáza Plan), nie až pred nasadením. Oprava zraniteľnosti počas vývoja stojí stovky, v produkcii tisíce.</p>
+
+  <div class="card" id="kod-devsecops">
+    <h3>Životný cyklus aplikácie a DevSecOps</h3>
+    <div class="flow"><span>Plan</span><i>→</i><span>Code</span><i>→</i><span>Build</span><i>→</i><span>Test</span><i>→</i><span>Release</span><i>→</i><span>Deploy</span><i>→</i><span>Operate</span><i>→</i><span>Monitor</span><i>↺</i></div>
+    <p><b>DevSecOps</b> = bezpečnosť vložená do každej fázy nekonečnej slučky.</p>
+    <table>
+      <tr><th>Fáza</th><th>Bezpečnostné aktivity</th></tr>
+      <tr><td>Plan</td><td>Cybersecurity requirements, Threat and Risk Analysis (TRA), secure architecture design, školenia</td></tr>
+      <tr><td>Code / Build</td><td>SAST, secrets scanning, SCA, SBOM, container scanning, license clearance, IaC scanning, artifacts scanning</td></tr>
+      <tr><td>Test</td><td>DAST, API security testing, fuzz testing, penetration testing, vulnerability scanning</td></tr>
+      <tr><td>Release / Deploy</td><td>Penetration testing, compliance testing, container registry scanning, SBOM, infrastructure security testing</td></tr>
+      <tr><td>Operate / Monitor</td><td>Incident response, digital forensics, BCM, IAM, security updates, vulnerability notifikácie, bug bounty</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="kod-appsec">
+    <h3>AppSec a shift-left</h3>
+    <ul>
+      <li>Systematické zabezpečenie aplikácie počas celého <b>SDLC</b> (Software Development Lifecycle).</li>
+      <li>Zraniteľnosti hľadať a odstraňovať čo najskôr; kombinácia ľudí, procesov a technológií.</li>
+      <li>Bezpečnosť je súčasť vývoja, nie iba kontrola pred nasadením; automatizácia v CI/CD.</li>
+    </ul>
+    <div class="key"><b>Shift-left</b> = posun bezpečnosti do skorších fáz. Siemens Healthineers (máj 2026): <b>RoM 16:1</b> – 1 € v prevencii ušetrí 16 € pri incidente.</div>
+  </div>
+
+  <div class="card" id="kod-testy">
+    <h3>Prístupy k testovaniu</h3>
+    <table>
+      <tr><th>Prístup</th><th>Prístup k systému</th><th>Pohľad</th><th>Kedy</th></tr>
+      <tr><td><b>Black box</b> (unknown-environment)</td><td>Žiadny (kód, účty, konfigurácia)</td><td>Útočník zvonku</td><td>Neskoré fázy</td></tr>
+      <tr><td><b>Grey box</b> (partially-known)</td><td>Čiastočný</td><td>Insider</td><td>Kombinácia oboch</td></tr>
+      <tr><td><b>White box</b> (known-environment)</td><td>Úplný</td><td>Komplexné testovanie</td><td>Počas vývoja</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="kod-skratky">
+    <h3>CVE, CWE, CVSS, EPSS</h3>
+    <table>
+      <tr><th>Skratka</th><th>Čo to je</th><th>Rozsah / príklad</th></tr>
+      <tr><td><b>CVE</b></td><td>Jedinečný identifikátor verejne známej zraniteľnosti; neurčuje závažnosť</td><td>CVE-2021-44228 (Log4Shell)</td></tr>
+      <tr><td><b>CWE</b></td><td>Klasifikácia <b>typov</b> zraniteľností; jedno CWE → viac CVE</td><td>CWE-89 = SQL Injection</td></tr>
+      <tr><td><b>CVSS</b></td><td>Skóre technickej závažnosti, pomáha pri prioritizácii</td><td>0.0 – 10.0</td></tr>
+      <tr><td><b>EPSS</b></td><td>Pravdepodobnosť zneužitia podľa reálnej aktivity</td><td>0 – 1 (0 – 100 %)</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="kod-owasp">
+    <h3>OWASP – Open Worldwide Application Security Project</h3>
+    <p>Globálna nezisková organizácia pre bezpečnosť softvéru.</p>
+    <ul>
+      <li><b>OWASP Top 10</b> – najvýznamnejšie kategórie rizík webových aplikácií.</li>
+      <li>Cheat Sheet Series – praktické návody na bezpečný vývoj.</li>
+      <li>Nástroje: ZAP, Nettacker, Dependency-Track.</li>
+      <li>Štandardy: <b>ASVS</b> (Application Security Verification Standard), <b>SAMM</b> (Software Assurance Maturity Model), <b>WSTG</b> (Web Security Testing Guide).</li>
+    </ul>
+    <p><b>OWASP Top 10:2025</b> <span class="tag">doplnené</span></p>
+    <table>
+      <tr><th>#</th><th>Kategória</th><th>#</th><th>Kategória</th></tr>
+      <tr><td>A01</td><td>Broken Access Control</td><td>A06</td><td>Insecure Design</td></tr>
+      <tr><td>A02</td><td>Security Misconfiguration</td><td>A07</td><td>Authentication Failures</td></tr>
+      <tr><td>A03</td><td>Software Supply Chain Failures</td><td>A08</td><td>Software or Data Integrity Failures</td></tr>
+      <tr><td>A04</td><td>Cryptographic Failures</td><td>A09</td><td>Logging &amp; Alerting Failures</td></tr>
+      <tr><td>A05</td><td>Injection</td><td>A10</td><td>Mishandling of Exceptional Conditions</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="kod-sast">
+    <h3>SAST – Static Application Security Testing</h3>
+    <p>Analyzuje <b>zdrojový kód</b> bez spustenia programu a hľadá zraniteľnosti. White-box (known-environment) metóda.</p>
+    <div class="grid2">
+      <div class="mini"><b>Plusy</b>Nevyžaduje beh ani kompilovateľný kód · takmer všetky jazyky · integrácia do IDE a CI · podporuje shift-left · šetrí čas a peniaze</div>
+      <div class="mini"><b>Mínusy</b><b style="display:inline">Vysoký podiel false positives (20 – 50 %)</b> · poloautomatický – výsledky treba analyzovať · časté skeny</div>
+    </div>
+    <div class="flow"><span>Zdroj (repo, IDE, CI/CD, ZIP)</span><i>→</i><span>Parsovanie / kompilácia*</span><i>→</i><span>AST</span><i>→</i><span>Scan engine + pravidlá (queries)</span><i>→</i><span>Výsledky</span></div>
+    <table>
+      <tr><th>Typ analýzy</th><th>Čo robí</th><th>Čo nájde</th></tr>
+      <tr><td>Sémantická</td><td>„Grep on steroids“ – identifikátory, symboly, typy</td><td>Heslo v komentári, PII/PHI, zraniteľná metóda <code>.Deserialize()</code></td></tr>
+      <tr><td>Štrukturálna</td><td>Porušenia secure-coding princípov daného jazyka</td><td>Dead code, buffer overflow, memory leaks, nebezpečný multithreading</td></tr>
+      <tr><td>Control flow</td><td>Možné vykonávacie cesty</td><td>Race conditions, resource leaks, neinicializované premenné, zlé poradie operácií</td></tr>
+      <tr><td>Dataflow</td><td>Sleduje škodlivý vstup od vstupu (HTTP request) po vykonanie</td><td>SQL / command / code injection, XSS</td></tr>
+      <tr><td>Konfigurácia</td><td>Kontrola konfiguračných súborov (XML, Web.config, .properties)</td><td>Chýbajúci HSTS, CSP, secure flag cookies, zapnutý debug, nešifrované heslá</td></tr>
+    </table>
+    <p><b>AI v SAST</b> – kombinácia deterministického a pravdepodobnostného prístupu, vždy <i>human-in-the-loop</i>.</p>
+    <table>
+      <tr><th>Prístup</th><th>Charakteristika</th></tr>
+      <tr><td>Generic SAST</td><td>Klasické nástroje, široké pravidlá, veľa FP, dobre škálovateľný</td></tr>
+      <tr><td>Custom SAST</td><td>Vlastné queries pre konkrétnu aplikáciu, ťažšie škálovateľný</td></tr>
+      <tr><td>One-shot AI SAST</td><td>Jeden prompt, len AI; zlyháva na veľkých repozitároch, nedá sa paralelizovať</td></tr>
+      <tr><td><b>Hybrid SAST</b></td><td>SAST nájde výskyty, AI rozhodne true/false positive; netreba query jazyk, paralelizovateľný (OWASP Aghast)</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="kod-sca">
+    <h3>SCA – Software Composition Analysis</h3>
+    <p>Automatizovaný proces, ktorý identifikuje <b>softvér tretích strán (open-source) a jeho zraniteľnosti</b>. Kontroluje bezpečnosť, licencie a kvalitu.</p>
+    <ul>
+      <li>Skenuje package managery, manifest súbory, zdrojový kód, binárky, container images a SBOM.</li>
+      <li>Porovnáva s databázami zraniteľností (NVD, CVE-MITRE, VulDB, npm…).</li>
+      <li>Gartner: viac ako <b>70 %</b> aplikácií má zraniteľnosť z externých komponentov.</li>
+      <li><b>Shai-Hulud</b> – samošíriaci sa supply-chain malvér v NPM, kradol a publikoval tokeny a kľúče.</li>
+    </ul>
+    <div class="grid2">
+      <div class="mini"><b>Plusy</b>Rýchly, plne automatizovaný · <b style="display:inline">málo až žiadne false positives</b> · okamžitá remediácia · CI a IDE integrácia</div>
+      <div class="mini"><b>Mínusy</b>Nepokrýva vlastný kód · nájde iba známe a nahlásené zraniteľnosti</div>
+    </div>
+    <table>
+      <tr><th>Závislosti</th><th>Popis</th></tr>
+      <tr><td>Priame (direct)</td><td>Knižnice, ktoré developer pridá sám (package.json, pom.xml, .csproj)</td></tr>
+      <tr><td>Tranzitívne (transitive)</td><td>„Závislosti závislostí“ – dostanú sa do aplikácie nepriamo</td></tr>
+    </table>
+    <div class="key"><b>Príklad z prednášky:</b> NPM projekt s 33 priamymi závislosťami mal <b>1056 tranzitívnych</b> (spolu 1090 balíčkov); iba 27 zraniteľností bolo v priamych závislostiach.</div>
+    <p><b>AI v SCA:</b> reachability analýza (či je zraniteľný kód naozaj volaný), minipentest, break-safe remediácia, odporúčanie verzie s opravou.</p>
+  </div>
+
+  <div class="card" id="kod-sbom">
+    <h3>SBOM – Software Bill of Materials</h3>
+    <p>Jeden z výstupov SCA: „receptúra“ aplikácie, inventár komponentov (COTS + OSS). Metadáta: názov, verzia, pôvod, licencia, závislosti, PURL, CPE, VCS.</p>
+    <table>
+      <tr><th>Štandard</th><th>Kto</th><th>Zameranie</th><th>Formáty</th></tr>
+      <tr><td>CycloneDX</td><td>OWASP</td><td>Bezpečnosť</td><td>JSON, XML</td></tr>
+      <tr><td>SPDX</td><td>Linux Foundation, ISO/IEC 5962</td><td>Licencie</td><td>JSON, XML</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ ŤAHÁK ============================ -->
+<section class="part tah" id="tahak">
+  <h2>Ťahák – skratky a pojmy</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:28%">Skratka</th><th>Význam</th></tr>
+      <tr><td>CIA / AIC</td><td>Confidentiality, Integrity, Availability – dôvernosť, integrita, dostupnosť</td></tr>
+      <tr><td>DAD</td><td>Disclosure, Alteration, Destruction – opak CIA</td></tr>
+      <tr><td>IAAA</td><td>Identification, Authentication, Authorization, Accountability</td></tr>
+      <tr><td>MFA / 2FA</td><td>Viacfaktorová autentifikácia</td></tr>
+      <tr><td>DAC / MAC / RBAC / ABAC</td><td>Discretionary / Mandatory / Role-Based / Attribute-Based Access Control</td></tr>
+      <tr><td>DLP / NGFW</td><td>Data Loss Prevention / Next-Generation Firewall</td></tr>
+      <tr><td>DD / DC</td><td>Due Diligence (zisťovanie) / Due Care (konanie)</td></tr>
+      <tr><td>AV, EF, SLE, ARO, ALE, TCO</td><td>Asset Value, Exposure Factor, Single Loss Expectancy (AV × EF), Annual Rate of Occurrence, Annualized Loss Expectancy (SLE × ARO), Total Cost of Ownership</td></tr>
+      <tr><td>KGI / KPI / KRI</td><td>Key Goal / Performance / Risk Indicator</td></tr>
+      <tr><td>GDPR</td><td>Ochrana osobných údajov – v SR zákon 18/2018 Z. z.</td></tr>
+      <tr><td>NIS2</td><td>Kybernetická bezpečnosť – v SR zákon 69/2018 Z. z.</td></tr>
+      <tr><td>DR</td><td>Disaster Recovery</td></tr>
+      <tr><td>CoW</td><td>Copy-on-Write (snapshot)</td></tr>
+      <tr><td>WORM</td><td>Write Once Read Many (nemenná záloha)</td></tr>
+      <tr><td>SDLC</td><td>Software Development Lifecycle</td></tr>
+      <tr><td>DevSecOps</td><td>Bezpečnosť v každej fáze vývoja a prevádzky</td></tr>
+      <tr><td>Shift-left</td><td>Riešiť bezpečnosť čo najskôr vo vývoji</td></tr>
+      <tr><td>SAST / DAST</td><td>Statické (zdrojový kód) / dynamické (bežiaca aplikácia) testovanie</td></tr>
+      <tr><td>SCA</td><td>Software Composition Analysis – 3rd party komponenty a ich zraniteľnosti</td></tr>
+      <tr><td>SBOM</td><td>Software Bill of Materials – inventár komponentov</td></tr>
+      <tr><td>AST</td><td>Abstract Syntax Tree</td></tr>
+      <tr><td>FP / TP</td><td>False / True Positive</td></tr>
+      <tr><td>CVE / CWE</td><td>ID konkrétnej zraniteľnosti / typ zraniteľnosti</td></tr>
+      <tr><td>CVSS / EPSS</td><td>Závažnosť 0–10 / pravdepodobnosť zneužitia 0–1</td></tr>
+      <tr><td>OWASP</td><td>Open Worldwide Application Security Project</td></tr>
+      <tr><td>ASVS / SAMM / WSTG</td><td>OWASP štandardy: overovanie, zrelosť, testovanie webu</td></tr>
+      <tr><td>CycloneDX / SPDX</td><td>Štandardy SBOM (OWASP / Linux Foundation)</td></tr>
+      <tr><td>PII / PHI</td><td>Osobné / zdravotné údaje</td></tr>
+      <tr><td>HSTS / CSP</td><td>HTTP Strict Transport Security / Content Security Policy</td></tr>
+    </table>
+    <div class="key"><b>Čísla na zapamätanie:</b> SAST 20 – 50 % false positives · viac ako 70 % aplikácií má zraniteľnosť z externých komponentov · RoM 16:1 · NPM príklad 33 priamych + 1056 tranzitívnych závislostí · laptop ALE 56 000 € vs poistenie 50 000 €.</div>
+  </div>
+</section>
+
+<!-- ============================ OTÁZKY ============================ -->
+<section class="part qa" id="otazky">
+  <h2>Otázky na samotestovanie</h2>
+  <p class="lead no-print">Klikni na otázku a zobrazí sa odpoveď.</p>
+  <div class="qa-tools"><button onclick="toggleAll(true)">Zobraziť všetky odpovede</button><button onclick="toggleAll(false)">Skryť všetky</button></div>
+  <div id="qlist"></div>
+</section>
+
+<!-- ============================ TEST ============================ -->
+<section class="part qa" id="test">
+  <h2>Test – výber správnej odpovede</h2>
+  <p class="lead">Vyber tému a počet otázok. Otázky aj odpovede sa zakaždým zamiešajú a hneď vidíš, či si odpovedal správne. Na konci dostaneš skóre a zoznam chýb.</p>
+  <div class="card" id="tsetup">
+    <div class="tsetup">
+      <label>Téma <select id="tTopic">
+        <option value="all">Všetko</option><option value="BM1">BM1 – princípy, riziká, zákony</option>
+        <option value="BM2">BM2 – zálohovanie</option><option value="Kód">Bezpečnosť v kóde</option></select></label>
+      <label>Počet otázok <select id="tCount"><option>10</option><option selected>20</option><option>30</option><option value="999">Všetky</option></select></label>
+      <button class="btn" onclick="tStart()">Spustiť test</button>
+      <span id="tBest" style="font-size:13px;color:var(--muted)"></span>
+    </div>
+  </div>
+  <div class="card" id="trun" style="display:none">
+    <div class="tbar"><span id="tPos"></span><span id="tTag"></span><span id="tLive"></span></div>
+    <div class="prog"><div id="tProg"></div></div>
+    <div class="tq" id="tQ"></div>
+    <div id="tOpts"></div>
+    <div class="fb" id="tFb"></div>
+    <div class="tnav"><button class="btn ghost" onclick="tEnd()">Ukončiť</button><button class="btn" id="tNext" onclick="tNextQ()" disabled>Ďalšia →</button></div>
+  </div>
+  <div class="card" id="tres" style="display:none">
+    <h3>Výsledok</h3>
+    <div class="score" id="tScore"></div>
+    <div id="tGrade" style="font-weight:600"></div>
+    <div class="tsum" id="tSum"></div>
+    <div id="tWrong"></div>
+    <div class="tnav"><button class="btn ghost" onclick="tRetryWrong()" id="tRetry">Zopakovať chybné</button><button class="btn" onclick="tStart()">Nový test</button></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const Q = [
+ ["BM1","Aký je rozdiel medzi informačnou, IT a kyberbezpečnosťou?","InfoSec chráni všetky informácie (aj papierové), IT bezpečnosť hardvér, softvér a dáta, kyberbezpečnosť to z IT, čo je dostupné cez internet."],
+ ["BM1","Predaj vstupeniek končil o 23:59, kúpil si ich o 1:37. Ktorý princíp CIA bol porušený?","Integrita – systém dovolil neoprávnenú zmenu stavu, nefungoval podľa pravidiel."],
+ ["BM1","Priraď DAD k CIA.","Disclosure ↔ dôvernosť, Alteration ↔ integrita, Destruction/Downtime ↔ dostupnosť."],
+ ["BM1","Ako chránime dáta v jednotlivých stavoch?","At rest – šifrovanie; in transit – end-to-end šifrovanie; in use – need-to-know a least privilege."],
+ ["BM1","Vymenuj kroky IAAA a čo zabezpečuje accountability.","Identification, Authentication, Authorization, Accountability. Accountability = logy a audit, zabezpečuje nepopierateľnosť (non-repudiation)."],
+ ["BM1","Tri typy autentifikácie – ktorý je najlacnejší a ktorý najpoužívanejší pri 2FA?","Type 1 niečo, čo vieš (najlacnejší), Type 2 niečo, čo máš (najpoužívanejší pri 2FA), Type 3 niečo, čím si (najdrahší)."],
+ ["BM1","Rozdiel medzi least privilege a need-to-know?","Least privilege = minimálne práva (čo smiem robiť). Need-to-know = prístup len k dátam, ktoré práve potrebujem."],
+ ["BM1","Ktorý model kontroly prístupu použije armáda a ktorý uprednostňuje dostupnosť?","Armáda – MAC (dôvernosť, klasifikácia a clearance). Dostupnosť – DAC (rozhoduje vlastník). RBAC – integrita."],
+ ["BM1","Context-based vs content-based kontrola prístupu?","Context: rozhoduje čas, miesto, zariadenie, sieť (Zero Trust). Content: rozhoduje obsah dát (DLP, NGFW)."],
+ ["BM1","Čo je zostatkové a čo sekundárne riziko?","Zostatkové = riziko, ktoré ostane po opatreniach. Sekundárne = nové riziko spôsobené samotnými opatreniami."],
+ ["BM1","Laptop: AV 11 200 €, EF 100 %, ARO 5, poistenie 50 000 €/rok. Oplatí sa?","SLE = 11 200 €, ALE = 5 × 11 200 = 56 000 €. Poistenie 50 000 € < ALE → áno, oplatí sa."],
+ ["BM1","Rozdiel Due Diligence a Due Care?","DD = zisťovanie a vyhodnotenie rizík pred rozhodnutím. DC = zavedenie opatrení na základe DD."],
+ ["BM1","Vymenuj stratégie reakcie na riziko.","Mitigation, transference/sharing, avoidance, acceptance, rejection."],
+ ["BM1","KGI, KPI, KRI – uveď príklad ku každému.","KGI: znížiť kliknutia na phishing o 30 %. KPI: firewall zachytí 80 % phishingu. KRI: rizikovosť aktivity 8/10."],
+ ["BM1","Do akej kategórie patrí clean desk policy, firewall a turniket?","Administratívna, technická (logická), fyzická."],
+ ["BM1","Ktoré slovenské zákony implementujú GDPR a NIS2?","GDPR – zákon č. 18/2018 Z. z. o ochrane osobných údajov. NIS2 – zákon č. 69/2018 Z. z. o kybernetickej bezpečnosti."],
+ ["BM2","Incremental vs differential – čo potrebujem na obnovu?","Incremental: poslednú full + všetky následné inkrementy (najpomalšie). Differential: poslednú full + poslednú differential."],
+ ["BM2","Je snapshot záloha?","Nie, je to read-only obraz s pointrami na pôvodné dáta (Copy-on-Write). Ak sa pôvodné dáta stratia, snapshot nepomôže."],
+ ["BM2","Aký typ zálohovania je najbežnejší?","Pravidelná (týždenná/mesačná) full záloha + denná incremental."],
+ ["BM2","Vysvetli 3-2-1-1-0.","3 kópie, 2 rôzne médiá, 1 off-site, 1 immutable/air-gapped (WORM), 0 chýb pri overení obnovy."],
+ ["Kód","Čo je shift-left a prečo sa oplatí?","Presun bezpečnosti do skorších fáz SDLC. Oprava vo vývoji stojí stovky, v produkcii tisíce; RoM 16:1."],
+ ["Kód","Black, grey a white box testovanie?","Black: žiadny prístup, pohľad útočníka. Grey: čiastočný, pohľad insidera. White: úplný prístup, testovanie počas vývoja (napr. SAST)."],
+ ["Kód","CVE vs CWE vs CVSS vs EPSS?","CVE = ID konkrétnej zraniteľnosti; CWE = typ zraniteľnosti; CVSS = závažnosť 0–10; EPSS = pravdepodobnosť zneužitia 0–1."],
+ ["Kód","SAST vs SCA – čo analyzujú a aké majú slabiny?","SAST analyzuje vlastný zdrojový kód, má veľa false positives (20–50 %). SCA analyzuje 3rd party komponenty, má málo FP, ale nepokrýva vlastný kód a nájde iba známe zraniteľnosti."],
+ ["Kód","Ktorá SAST analýza nájde SQL injection a ktorá chýbajúci HSTS header?","SQL injection – dataflow analýza. HSTS – analýza konfigurácie."],
+ ["Kód","Priame vs tranzitívne závislosti?","Priame pridá developer sám (package.json). Tranzitívne sú závislosti závislostí; je ich zvyčajne oveľa viac (33 vs 1056)."],
+ ["Kód","Čo je SBOM a aké sú jeho štandardy?","Inventár komponentov aplikácie (názov, verzia, licencia, pôvod, závislosti, PURL, CPE). Štandardy: CycloneDX (OWASP, bezpečnosť) a SPDX (Linux Foundation, ISO/IEC 5962, licencie)."],
+ ["Kód","Aký je hybrid AI SAST?","Klasický SAST nájde výskyty podľa pravidla, AI rozhodne, či ide o true alebo false positive. Netreba query jazyk, dá sa paralelizovať, vždy s človekom v slučke."]
+];
+const list = document.getElementById('qlist');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div'); d.className='q';
+  d.innerHTML='<div class="qt"><span class="n">'+(i+1)+'</span><span>'+q[1]+'</span><span class="tg">'+q[0]+'</span></div><div class="ans">'+q[2]+'</div>';
+  d.querySelector('.qt').onclick=()=>d.classList.toggle('open');
+  list.appendChild(d);
+});
+function toggleAll(o){document.querySelectorAll('.q').forEach(e=>e.classList.toggle('open',o));}
+
+/* ===== TEST: [téma, otázka, správna odpoveď, [nesprávne], vysvetlenie] ===== */
+const T = [
+ ["BM1","Čo chráni informačná bezpečnosť (InfoSec)?","Všetky informácie vrátane papierových dokumentov a nahrávok",["Iba dáta dostupné cez internet","Iba hardvér a softvér","Iba osobné údaje podľa GDPR"],"InfoSec je najširší pojem; kyberbezpečnosť je len časť IT bezpečnosti dostupná cez internet."],
+ ["BM1","Predaj lístkov končil o 23:59, systém ti ich predal o 1:37. Ktorý princíp CIA bol porušený?","Integrita",["Dôvernosť","Dostupnosť","Nepopierateľnosť"],"Systém nefungoval podľa pravidiel – nastala neoprávnená zmena stavu."],
+ ["BM1","Ktoré opatrenie chráni hlavne integritu?","Digitálny podpis a kontrolné súčty",["Load balancing","Záložný server","Šifrovanie disku"],"Checksums a digitálne podpisy odhalia zmenu dát."],
+ ["BM1","Ktorý prvok DAD triády je opakom dôvernosti?","Disclosure",["Alteration","Destruction","Denial"],"Disclosure ↔ dôvernosť, Alteration ↔ integrita, Destruction ↔ dostupnosť."],
+ ["BM1","Ako sa chránia dáta v používaní (data in use)?","Need-to-know a least privilege",["End-to-end šifrovanie","Šifrovanie disku","Zálohovanie 3-2-1"],"At rest = šifrovanie, in transit = E2E šifrovanie, in use = need-to-know, least privilege."],
+ ["BM1","Ktorý krok IAAA zodpovedá otázke „čo smiem robiť“?","Authorization",["Identification","Authentication","Accountability"],"Autorizácia nasleduje po úspešnej autentifikácii a určuje práva."],
+ ["BM1","Čo zabezpečuje accountability?","Nepopierateľnosť – používateľ nemôže poprieť svoje činy",["Overenie, že si to naozaj ty","Prideľovanie rolí","Šifrovanie komunikácie"],"Accountability = logy, audit, forenzná analýza → non-repudiation."],
+ ["BM1","Odtlačok prsta je autentifikácia typu…","Type 3 – niečo, čím si",["Type 1 – niečo, čo vieš","Type 2 – niečo, čo máš","Type 4 – niekde, kde si"],"Inherence factor; najdrahší a najťažšie kompromitovateľný."],
+ ["BM1","Ktorý typ autentifikácie je najlacnejší a najľahšie kompromitovateľný?","Type 1 – heslo, PIN",["Type 2 – OTP","Type 3 – biometria","Všetky sú rovnaké"],"Knowledge factor je najlacnejší, ale najľahšie sa prelomí."],
+ ["BM1","Ktorý faktor sa najčastejšie používa ako druhý pri 2FA?","Possession – niečo, čo máš (OTP, aplikácia)",["Knowledge – heslo","Inherence – sken sietnice","Lokalita"],"Type 2 je najpoužívanejší pri 2FA."],
+ ["BM1","„Nie menej, nie viac“ popisuje princíp…","Least privilege",["Need-to-know","Separation of duties","Defense in depth"],"Least privilege = minimálna potrebná úroveň prístupu."],
+ ["BM1","V ktorom modeli rozhoduje o prístupe vlastník zdroja?","DAC",["MAC","RBAC","ABAC"],"Discretionary Access Control – napr. oprávnenia súborov vo Windows/Linux."],
+ ["BM1","Ktorý model používa armáda (labels, clearance, Top Secret)?","MAC",["DAC","RBAC","Content-based"],"Mandatory Access Control – centrálna autorita, najdôležitejšia je dôvernosť."],
+ ["BM1","Ktorý model kontroly prístupu najviac zdôrazňuje integritu?","RBAC",["DAC","MAC","ABAC"],"Podľa prednášky: DAC – dostupnosť, MAC – dôvernosť, RBAC – integrita."],
+ ["BM1","Pripájaš sa zo zahraničia z cudzieho zariadenia a prístup sa zablokuje. Ide o…","Context-based kontrolu prístupu",["Content-based kontrolu prístupu","DAC","MAC"],"Rozhoduje kontext (čas, miesto, zariadenie, sieť) – Zero Trust."],
+ ["BM1","DLP riešenie zakáže nahrať súbor s citlivými údajmi. Ide o…","Content-based kontrolu prístupu",["Context-based kontrolu prístupu","RBAC","Fyzickú kontrolu"],"Rozhoduje obsah dát – DLP, NGFW."],
+ ["BM1","Zostatkové (residual) riziko je…","Riziko, ktoré ostane po zavedení opatrení",["Riziko vytvorené opatreniami","Riziko, ktoré sa ignoruje","Celkové riziko pred analýzou"],"Residual = celkové riziko − opatrenia. Riziko vytvorené opatreniami je sekundárne."],
+ ["BM1","Sekundárne riziko je…","Riziko vytvorené samotnými opatreniami",["Riziko, ktoré ostane po opatreniach","Riziko s nízkou prioritou","Riziko prenesené na poisťovňu"],"Napr. nové opatrenie zavedie novú zraniteľnosť."],
+ ["BM1","Ktorá analýza rizík používa rizikovú maticu (nízke/stredné/vysoké)?","Kvalitatívna",["Kvantitatívna","Due care","Reachability"],"Kvalitatívna je subjektívna, rýchla, menej presná."],
+ ["BM1","Due Diligence znamená…","Zisťovanie a vyhodnocovanie rizík pred rozhodnutím",["Zavedenie opatrení","Prenesenie rizika","Monitoring rizík"],"DD = preventívna fáza; Due Care = konanie, implementácia opatrení."],
+ ["BM1","Vzorec pre SLE je…","AV × EF",["SLE × ARO","ALE × ARO","AV × ARO"],"Single Loss Expectancy = Asset Value × Exposure Factor."],
+ ["BM1","Vzorec pre ALE je…","SLE × ARO",["AV × EF","TCO − SLE","AV × ARO × TCO"],"Annualized Loss Expectancy = SLE × Annual Rate of Occurrence."],
+ ["BM1","AV = 11 200 €, EF = 100 %, ARO = 5. Aké je ALE?","56 000 €",["11 200 €","50 000 €","2 240 €"],"SLE = 11 200 €, ALE = 5 × 11 200 = 56 000 €."],
+ ["BM1","Kedy sa opatrenie finančne oplatí?","Keď je jeho ročná cena (TCO) nižšia ako ALE",["Keď je TCO vyššie ako ALE","Keď je EF 100 %","Vždy, ak je ARO väčšie ako 1"],"Laptop: poistenie 50 000 € < ALE 56 000 € → oplatí sa."],
+ ["BM1","Kúpa poistenia proti krádeži laptopov je stratégia…","Risk transference / sharing",["Risk avoidance","Risk acceptance","Risk rejection"],"Riziko sa prenáša na tretiu stranu."],
+ ["BM1","Ignorovanie rizika sa nazýva…","Risk rejection",["Risk acceptance","Risk mitigation","Risk avoidance"],"Acceptance je vedomé prijatie, rejection je neprijateľné ignorovanie."],
+ ["BM1","„Firewall zachytí 80 % phishing emailov“ je príklad…","KPI",["KGI","KRI","ALE"],"KPI meria výkon opatrenia. KGI = cieľ, KRI = úroveň rizika."],
+ ["BM1","Clean desk policy patrí medzi kontroly…","Administratívne",["Technické","Fyzické","Kompenzačné"],"Politiky, procedúry, nariadenia = administratívne (direktívne)."],
+ ["BM1","Firewall a ACL patria medzi kontroly…","Technické (logické)",["Administratívne","Fyzické","Odstrašujúce"],"Softvér a hardvér = technické."],
+ ["BM1","Kontrola, ktorá odhalí incident počas neho alebo po ňom, je…","Detekčná",["Preventívna","Korekčná","Odstrašujúca"],"Detective controls – napr. IDS, logy."],
+ ["BM1","Ktorým slovenským zákonom je transponovaná NIS2?","Zákon č. 69/2018 Z. z. o kybernetickej bezpečnosti",["Zákon č. 18/2018 Z. z.","Trestný zákon","Zákon o e-Governmente"],"GDPR je v zákone č. 18/2018 Z. z. o ochrane osobných údajov."],
+ ["BM1","V trestnom práve je obeťou…","Spoločnosť",["Konkrétna osoba","Organizácia","Štát ako vlastník dát"],"Občianske právo: obeť je osoba, skupina alebo organizácia."],
+ ["BM2","Zálohovanie je najdôležitejší prvok…","DR (disaster recovery) plánu",["Risk registra","SBOM","IAM politiky"],"A podporuje hlavne dostupnosť z CIA."],
+ ["BM2","Incremental záloha obsahuje zmeny od…","Poslednej akejkoľvek zálohy (full alebo incremental)",["Poslednej full zálohy","Začiatku roka","Posledného snapshotu"],"Differential obsahuje zmeny od poslednej full zálohy."],
+ ["BM2","Ktorý typ zálohy má najpomalšiu obnovu?","Incremental",["Full","Differential","Všetky rovnako"],"Treba poslednú full + všetky následné inkrementy."],
+ ["BM2","Ktorý typ zálohy má najrýchlejšiu obnovu?","Full",["Incremental","Differential","Snapshot cez CoW"],"Full záloha je samostatná a nezávislá."],
+ ["BM2","Čo potrebuješ na obnovu z differential zálohy?","Poslednú full + poslednú differential",["Poslednú full + všetky differential","Iba poslednú differential","Všetky zálohy od začiatku"],"Každá differential je samostatná voči full."],
+ ["BM2","Ktorý typ zálohy zaberá najmenej miesta?","Incremental",["Full","Differential","Rovnako všetky"],"Ukladá iba zmeny od poslednej zálohy."],
+ ["BM2","Prečo snapshot nie je skutočná záloha?","Odkazuje (pointrami) na pôvodné dáta cez Copy-on-Write",["Je príliš veľký","Nedá sa obnoviť","Je vždy šifrovaný"],"Keď sa stratia pôvodné dáta, snapshot nepomôže."],
+ ["BM2","Aké zálohovanie je v praxi najbežnejšie?","Pravidelná full + denná incremental",["Iba denná full","Iba snapshoty","Iba differential"],"Napr. týždenná/mesačná full a denná incremental."],
+ ["BM2","Čo znamená „1“ v stratégii 3-2-1?","Aspoň jedna kópia mimo lokality (off-site)",["Jedna záloha denne","Jedno médium","Jedna full záloha"],"3 kópie, 2 rôzne médiá, 1 off-site."],
+ ["BM2","Čo pridáva moderná stratégia 3-2-1-1-0?","Jednu immutable/air-gapped zálohu a 0 chýb pri overení",["Jednu zálohu v cloude a 0 nákladov","Jeden snapshot a 0 incrementálnych záloh","Jedného administrátora a 0 prístupov"],"Immutable záloha odolá ransomvéru; overovanie zaručí obnoviteľnosť."],
+ ["BM2","WORM znamená…","Write Once Read Many",["Write Often Read Many","Worldwide Object Replication Mode","Write Only Restore Mode"],"Nemenné úložisko – dáta sa po zápise nedajú zmeniť."],
+ ["Kód","Kedy je vhodné začať riešiť bezpečnosť aplikácie?","Hneď vo fáze Plan",["Pred nasadením (Release)","Až v produkcii","Po prvom incidente"],"Shift-left – oprava vo vývoji stojí stovky, v produkcii tisíce."],
+ ["Kód","Čo znamená RoM 16:1 z prednášky?","1 € investované do prevencie ušetrí 16 € pri incidente",["16 % zraniteľností je kritických","1 z 16 aplikácií je zraniteľná","Oprava trvá 16-krát dlhšie"],"Return on Mitigation – reálna štatistika Siemens Healthineers."],
+ ["Kód","Testovanie s úplným prístupom ku kódu a konfigurácii je…","White box (known-environment)",["Black box","Grey box","Penetration testing zvonku"],"Black box = pohľad útočníka bez prístupu, grey box = čiastočný."],
+ ["Kód","Čo vyjadruje CWE?","Typ (kategóriu) zraniteľnosti, napr. SQL injection",["ID konkrétnej zraniteľnosti","Skóre závažnosti 0–10","Pravdepodobnosť zneužitia"],"CVE = konkrétna zraniteľnosť, CVSS = závažnosť, EPSS = pravdepodobnosť."],
+ ["Kód","Čo vyjadruje EPSS?","Pravdepodobnosť zneužitia zraniteľnosti (0–1)",["Závažnosť (0–10)","Typ zraniteľnosti","Počet postihnutých systémov"],"Využíva dáta z reálnej aktivity útočníkov."],
+ ["Kód","CVE-2021-44228 je…","Identifikátor konkrétnej verejne známej zraniteľnosti",["Kategória typu zraniteľnosti","Skóre závažnosti","Názov OWASP štandardu"],"CVE neurčuje závažnosť – na to je CVSS."],
+ ["Kód","Ktorý OWASP štandard slúži na overovanie bezpečnosti aplikácií?","ASVS",["SAMM","WSTG","SPDX"],"ASVS = Application Security Verification Standard; SAMM = zrelosť, WSTG = testovanie webu."],
+ ["Kód","Čo SAST analyzuje?","Zdrojový kód bez spustenia programu",["Bežiacu aplikáciu cez HTTP","Iba knižnice tretích strán","Sieťovú prevádzku"],"Static Application Security Testing; nepotrebuje ani kompilovateľný kód."],
+ ["Kód","Aká je hlavná nevýhoda SAST?","Vysoký podiel false positives (20–50 %)",["Nepokrýva vlastný kód","Vyžaduje bežiaci program","Funguje iba pre Javu"],"Výsledky treba ručne analyzovať."],
+ ["Kód","Ktorá SAST analýza odhalí SQL injection z HTTP requestu?","Dataflow analýza",["Sémantická analýza","Analýza konfigurácie","Štrukturálna analýza"],"Sleduje škodlivý vstup od vstupného bodu až po vykonanie."],
+ ["Kód","Ktorá SAST analýza odhalí chýbajúci HSTS header?","Analýza konfigurácie",["Dataflow analýza","Control flow analýza","Sémantická analýza"],"Kontroluje Web.config, XML, .properties…"],
+ ["Kód","„Grep on steroids“ (napr. heslo v komentári) je…","Sémantická analýza",["Štrukturálna analýza","Control flow analýza","Reachability analýza"],"Vyhľadáva identifikátory, symboly a typy."],
+ ["Kód","Race conditions a resource leaks odhalí…","Control flow analýza",["Analýza konfigurácie","Sémantická analýza","SCA"],"Analyzuje možné vykonávacie cesty."],
+ ["Kód","Čo je hybrid AI SAST?","SAST nájde výskyty a AI rozhodne, či ide o true alebo false positive",["AI dostane celý repozitár v jednom prompte","Kombinácia SAST a DAST","SAST spustený dvakrát"],"Netreba query jazyk, dá sa paralelizovať (OWASP Aghast)."],
+ ["Kód","Čo je hlavná slabina SCA?","Nepokrýva vlastný kód a nájde iba známe zraniteľnosti",["Veľa false positives","Je veľmi pomalá","Vyžaduje zdrojový kód knižníc"],"SCA má málo až žiadne FP."],
+ ["Kód","Tranzitívne závislosti sú…","Závislosti mojich závislostí, pridané nepriamo",["Knižnice, ktoré pridám do package.json","Závislosti iba pre testy","Knižnice napísané vo firme"],"V príklade: 33 priamych a 1056 tranzitívnych."],
+ ["Kód","Shai-Hulud bol…","Samošíriaci sa supply-chain malvér v NPM",["Nástroj na SAST","Štandard pre SBOM","Zraniteľnosť v PHP"],"Kradol a publikoval tokeny a kľúče."],
+ ["Kód","Koľko % aplikácií má podľa Gartnera zraniteľnosť z externých komponentov?","Viac ako 70 %",["Asi 10 %","Asi 30 %","Menej ako 5 %"],"Preto je SCA dôležitá."],
+ ["Kód","Čo je SBOM?","Inventár softvérových komponentov aplikácie",["Skóre závažnosti","Typ penetračného testu","Firewallové pravidlo"],"„Receptúra“ aplikácie: názov, verzia, licencia, pôvod, závislosti, PURL, CPE."],
+ ["Kód","Ktorý SBOM štandard vytvoril OWASP?","CycloneDX",["SPDX","ASVS","CPE"],"SPDX je pod Linux Foundation (ISO/IEC 5962), zameraný na licencie."],
+ ["Kód","Čo robí reachability analýza v SCA?","Zisťuje, či je zraniteľný kód knižnice naozaj volaný",["Meria rýchlosť siete","Hľadá heslá v kóde","Generuje SBOM"],"Pomáha nájsť reálne exploitovateľné zraniteľnosti."]
+];
+let tQs=[], tI=0, tGood=0, tWrongL=[], tLast=[];
+const tShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const tEl=id=>document.getElementById(id);
+function tBest(){const b=localStorage.getItem('bzmBest');tEl('tBest').textContent=b?('Najlepší výsledok: '+b+' %'):'';}
+function tBegin(pool){
+  tQs=pool.map(q=>({t:q[0],q:q[1],ok:q[2],opts:tShuf([q[2],...q[3]]),ex:q[4]}));
+  tI=0;tGood=0;tWrongL=[];tLast=pool;
+  tEl('tres').style.display='none';tEl('trun').style.display='block';
+  tShow();tEl('test').scrollIntoView({behavior:'smooth'});
+}
+function tStart(){
+  const top=tEl('tTopic').value, n=+tEl('tCount').value;
+  let pool=T.filter(q=>top==='all'||q[0]===top);
+  tBegin(tShuf(pool).slice(0,n));
+}
+function tShow(){
+  const q=tQs[tI];
+  tEl('tPos').textContent='Otázka '+(tI+1)+' / '+tQs.length;
+  tEl('tTag').textContent=q.t;
+  tEl('tLive').textContent='Správne: '+tGood;
+  tEl('tProg').style.width=(tI/tQs.length*100)+'%';
+  tEl('tQ').textContent=q.q;
+  const o=tEl('tOpts');o.innerHTML='';
+  q.opts.forEach((txt,i)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span class="k">'+'ABCD'[i]+'</span>';b.appendChild(document.createTextNode(txt));
+    b.onclick=()=>tPick(b,txt);o.appendChild(b);
+  });
+  const fb=tEl('tFb');fb.className='fb';fb.textContent='';
+  tEl('tNext').disabled=true;
+  tEl('tNext').textContent=tI===tQs.length-1?'Vyhodnotiť':'Ďalšia →';
+}
+function tPick(btn,txt){
+  const q=tQs[tI], good=txt===q.ok;
+  document.querySelectorAll('#tOpts .opt').forEach(b=>{b.disabled=true;if(b.lastChild.textContent===q.ok)b.classList.add('ok');});
+  const fb=tEl('tFb');
+  if(good){tGood++;fb.className='fb ok';fb.innerHTML='<b>Správne.</b> '+q.ex;}
+  else{btn.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>Nesprávne.</b> Správne: <b>'+q.ok+'</b>. '+q.ex;tWrongL.push({q,your:txt});}
+  tEl('tLive').textContent='Správne: '+tGood;
+  tEl('tNext').disabled=false;tEl('tNext').focus();
+}
+function tNextQ(){tI++; if(tI<tQs.length)tShow(); else tEnd();}
+function tEnd(){
+  const done=tWrongL.length+tGood; if(!done){tEl('trun').style.display='none';return;}
+  const pct=Math.round(tGood/done*100);
+  tEl('trun').style.display='none';tEl('tres').style.display='block';
+  tEl('tScore').textContent=pct+' %';
+  tEl('tGrade').textContent=pct>=90?'Výborne, na zápočet si pripravený.':pct>=75?'Dobre, zopakuj si chybné otázky.':pct>=50?'Ešte to chce opakovanie.':'Prečítaj si znova kapitoly a skús to znova.';
+  tEl('tSum').innerHTML='<div class="mini"><b>Zodpovedané</b>'+done+' z '+tQs.length+'</div><div class="mini"><b>Správne</b>'+tGood+'</div><div class="mini"><b>Nesprávne</b>'+tWrongL.length+'</div>';
+  tEl('tWrong').innerHTML=tWrongL.length?'<h3 style="margin-top:14px">Chyby</h3>'+tWrongL.map(w=>'<div class="wrong"><b>'+w.q.q+'</b><br><span class="y">Tvoja odpoveď: '+w.your+'</span><br><span class="c">Správne: '+w.q.ok+'</span></div>').join(''):'';
+  tEl('tRetry').style.display=tWrongL.length?'':'none';
+  const best=+(localStorage.getItem('bzmBest')||0); if(done>=10&&pct>best)localStorage.setItem('bzmBest',pct);
+  tBest();
+}
+function tRetryWrong(){
+  const pool=tWrongL.map(w=>T.find(x=>x[1]===w.q.q));
+  tBegin(tShuf(pool));
+}
+document.addEventListener('keydown',e=>{
+  if(tEl('trun').style.display!=='block')return;
+  const k='1234abcd'.indexOf(e.key.toLowerCase());
+  const opts=document.querySelectorAll('#tOpts .opt');
+  if(k>=0&&!opts[0].disabled){opts[k%4]&&opts[k%4].click();}
+  else if(e.key==='Enter'&&!tEl('tNext').disabled){e.preventDefault();tNextQ();}
+});
+tBest();
+</script>
+</body>
+</html>
